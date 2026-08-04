@@ -1,0 +1,314 @@
+/* ========= RESET ========= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* ========= NAVBAR ========= */
+
+.navbar{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:#111827;
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:28px;
+    font-weight:700;
+    color:#38bdf8;
+}
+
+.logo i{
+    font-size:30px;
+}
+
+#menu-toggle{
+    display:none;
+}
+
+.menu-btn{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+    color:#fff;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+/* ========= HERO ========= */
+
+.hero{
+    min-height:80vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    background:linear-gradient(135deg,#0f172a,#2563eb);
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    color:#cbd5e1;
+    margin-bottom:35px;
+}
+
+/* ========= SEARCH BOX ========= */
+
+.search-box{
+    width:100%;
+    max-width:650px;
+    display:flex;
+    background:#fff;
+    border-radius:50px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:18px 20px;
+    font-size:16px;
+}
+
+.search-box button{
+    width:70px;
+    border:none;
+    background:#38bdf8;
+    color:#fff;
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* ========= POPULAR TOOLS ========= */
+
+.popular{
+    padding:80px 8%;
+}
+
+.popular h2{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:40px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card i{
+    font-size:45px;
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#cbd5e1;
+}
+
+/* ========= FOOTER ========= */
+
+footer{
+    background:#111827;
+    text-align:center;
+    padding:25px;
+    margin-top:60px;
+}
+
+/* ========= MOBILE RESPONSIVE ========= */
+
+@media (max-width:768px){
+
+.menu-btn{
+display:block;
+}
+
+.nav-links{
+display:none;
+position:absolute;
+top:70px;
+left:0;
+width:100%;
+background:#111827;
+flex-direction:column;
+padding:20px;
+text-align:center;
+}
+
+#menu-toggle:checked ~ .nav-links{
+display:flex;
+}
+
+.hero h1{
+font-size:38px;
+}
+
+.hero p{
+font-size:17px;
+}
+
+.search-box{
+max-width:100%;
+}
+
+.search-box input{
+font-size:15px;
+padding:15px;
+}
+
+.search-box button{
+width:60px;
+}
+
+.popular h2{
+font-size:30px;
+}
+
+.cards{
+grid-template-columns:1fr;
+}
+
+}
+
+/* ========= AGE CALCULATOR ========= */
+
+.tool-container{
+    max-width:500px;
+    margin:80px auto;
+    background:#1e293b;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+.tool-container h1{
+    font-size:35px;
+    margin-bottom:30px;
+}
+
+.tool-container input{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-size:17px;
+}
+
+.tool-container button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:#fff;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.tool-container button:hover{
+    background:#0ea5e9;
+}
+
+#result{
+    margin-top:30px;
+    color:#38bdf8;
+    font-size:24px;
+}
+
+.tool-container a{
+    display:inline-block;
+    margin-top:30px;
+    color:#fff;
+    text-decoration:none;
+}
+
+.tool-container{
+    width:90%;
+    max-width:500px;
+    margin:80px auto;
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.tool-container h1{
+    margin-bottom:20px;
+}
+
+.tool-container input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    margin:15px 0;
+}
+
+.tool-container button{
+    padding:15px 25px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:#fff;
+    cursor:pointer;
+}

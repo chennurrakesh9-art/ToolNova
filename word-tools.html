@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Tools - ToolNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#e3f2fd,#ffffff);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+background:#fff;
+width:100%;
+max-width:700px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h1{
+text-align:center;
+color:#1565c0;
+margin-bottom:20px;
+}
+
+textarea{
+width:100%;
+height:220px;
+padding:15px;
+font-size:16px;
+border:1px solid #ddd;
+border-radius:10px;
+resize:none;
+outline:none;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin-top:20px;
+}
+
+button{
+padding:14px;
+border:none;
+border-radius:10px;
+background:#1565c0;
+color:#fff;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#0d47a1;
+}
+
+.stats{
+margin-top:20px;
+display:flex;
+justify-content:space-between;
+font-weight:600;
+color:#333;
+}
+
+.back{
+display:block;
+text-align:center;
+margin-top:25px;
+text-decoration:none;
+color:#1565c0;
+font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📝 Word Tools</h1>
+
+<textarea id="text" placeholder="Type or paste your text here..." oninput="updateStats()"></textarea>
+
+<div class="buttons">
+
+<button onclick="toUpper()">UPPERCASE</button>
+
+<button onclick="toLower()">lowercase</button>
+
+<button onclick="capitalizeText()">Capitalize</button>
+
+<button onclick="removeSpaces()">Remove Spaces</button>
+
+<button onclick="copyText()">Copy Text</button>
+
+<button onclick="clearText()">Clear Text</button>
+
+</div>
+
+<div class="stats">
+
+<p>Words: <span id="words">0</span></p>
+
+<p>Characters: <span id="characters">0</span></p>
+
+</div>
+
+<a class="back" href="../index.html">← Back to Home</a>
+
+</div>
+
+<script>
+
+let textarea=document.getElementById("text");
+
+function updateStats(){
+
+let text=textarea.value;
+
+let words=text.trim()==""?0:text.trim().split(/\s+/).length;
+
+document.getElementById("words").innerHTML=words;
+
+document.getElementById("characters").innerHTML=text.length;
+
+}
+
+function toUpper(){
+
+textarea.value=textarea.value.toUpperCase();
+
+updateStats();
+
+}
+
+function toLower(){
+
+textarea.value=textarea.value.toLowerCase();
+
+updateStats();
+
+}
+
+function capitalizeText(){
+
+textarea.value=textarea.value.replace(/\b\w/g,function(l){
+return l.toUpperCase();
+});
+
+updateStats();
+
+}
+
+function removeSpaces(){
+
+textarea.value=textarea.value.replace(/\s+/g," ").trim();
+
+updateStats();
+
+}
+
+function clearText(){
+
+textarea.value="";
+
+updateStats();
+
+}
+
+function copyText(){
+
+textarea.select();
+
+document.execCommand("copy");
+
+alert("Text copied successfully!");
+
+}
+
+</script>
+
+</body>
+</html>
