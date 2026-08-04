@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PDF Tools - ToolNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#e3f2fd,#ffffff);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+background:#fff;
+width:100%;
+max-width:500px;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h1{
+color:#1565c0;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+border:2px dashed #1565c0;
+border-radius:10px;
+margin:20px 0;
+}
+
+button{
+width:100%;
+padding:14px;
+background:#1565c0;
+color:#fff;
+border:none;
+border-radius:10px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#0d47a1;
+}
+
+#status{
+margin-top:20px;
+font-weight:600;
+color:#333;
+}
+
+a{
+display:block;
+margin-top:25px;
+text-decoration:none;
+color:#1565c0;
+font-weight:600;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📄 PDF Tools</h1>
+
+<p>Select an image to prepare for PDF conversion.</p>
+
+<input type="file" id="imageInput" accept="image/*">
+
+<button onclick="preparePDF()">
+Prepare Image
+</button>
+
+<div id="status">
+No image selected.
+</div>
+
+<a href="../index.html">← Back to Home</a>
+
+</div>
+
+<script>
+
+function preparePDF(){
+
+const file=document.getElementById("imageInput").files[0];
+
+if(!file){
+alert("Please select an image.");
+return;
+}
+
+document.getElementById("status").innerHTML=
+"✅ Image selected: " + file.name;
+
+}
+
+</script>
+
+</body>
+</html>

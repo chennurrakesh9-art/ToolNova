@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Currency Converter - ToolNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+
+body{
+
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#1565c0,#64b5f6);
+padding:20px;
+
+}
+
+
+.converter{
+
+width:100%;
+max-width:420px;
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 15px 35px rgba(0,0,0,0.25);
+
+}
+
+
+h1{
+
+text-align:center;
+color:#1565c0;
+font-size:25px;
+margin-bottom:25px;
+
+}
+
+
+label{
+
+font-weight:600;
+display:block;
+margin-bottom:8px;
+
+}
+
+
+input,select{
+
+width:100%;
+padding:14px;
+border-radius:12px;
+border:1px solid #ddd;
+font-size:16px;
+margin-bottom:18px;
+outline:none;
+
+}
+
+
+.currency-box{
+
+display:grid;
+grid-template-columns:1fr 50px 1fr;
+gap:10px;
+align-items:center;
+
+}
+
+
+.swap{
+
+height:45px;
+border:none;
+border-radius:50%;
+background:#1565c0;
+color:white;
+font-size:20px;
+cursor:pointer;
+
+}
+
+
+button.convert{
+
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#1565c0;
+color:white;
+font-size:17px;
+font-weight:600;
+cursor:pointer;
+
+}
+
+
+button:hover{
+
+opacity:.9;
+
+}
+
+
+.result{
+
+margin-top:25px;
+padding:20px;
+background:#f1f5f9;
+border-radius:15px;
+text-align:center;
+font-size:22px;
+font-weight:600;
+color:#333;
+
+}
+
+
+.home{
+
+display:block;
+text-align:center;
+margin-top:20px;
+text-decoration:none;
+color:#1565c0;
+font-weight:600;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="converter">
+
+
+<h1>💱 Currency Converter</h1>
+
+
+<label>Amount</label>
+
+<input type="number" id="amount" placeholder="Enter amount">
+
+
+<div class="currency-box">
+
+
+<div>
+
+<label>From</label>
+
+<select id="from">
+
+<option value="USD">🇺🇸 USD - US Dollar</option>
+<option value="INR">🇮🇳 INR - Indian Rupee</option>
+<option value="EUR">🇪🇺 EUR - Euro</option>
+<option value="GBP">🇬🇧 GBP - British Pound</option>
+<option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+<option value="AED">🇦🇪 AED - UAE Dirham</option>
+<option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+<option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+<option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+<option value="SGD">🇸🇬 SGD - Singapore Dollar</option>
+
+</select>
+
+<label>To</label>
+
+<select id="to">
+
+<option value="INR">🇮🇳 INR - Indian Rupee</option>
+<option value="USD">🇺🇸 USD - US Dollar</option>
+<option value="EUR">🇪🇺 EUR - Euro</option>
+<option value="GBP">🇬🇧 GBP - British Pound</option>
+<option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+<option value="AED">🇦🇪 AED - UAE Dirham</option>
+<option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+<option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+<option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+<option value="SGD">🇸🇬 SGD - Singapore Dollar</option>
+
+</select>
+
+
+</div>
+
+
+<button class="convert">
+Convert
+</button>
+
+
+<div class="result" id="result">
+
+Result will appear here
+
+</div>
+
+
+<a href="../index.html" class="home">
+← Back to Home
+</a>
+
+
+</div>
+
+<script>
+
+const amount = document.getElementById("amount");
+const from = document.getElementById("from");
+const to = document.getElementById("to");
+const result = document.getElementById("result");
+
+
+document.querySelector(".convert").addEventListener("click", convertCurrency);
+
+
+
+async function convertCurrency(){
+
+let value = Number(amount.value);
+
+
+if(!value){
+
+result.innerHTML = "Please enter amount";
+
+return;
+
+}
+
+
+result.innerHTML = "Loading... ⏳";
+
+
+try{
+
+
+let response = await fetch(
+`https://api.exchangerate-api.com/v4/latest/${from.value}`
+);
+
+
+let data = await response.json();
+
+
+let rate = data.rates[to.value];
+
+
+let converted = value * rate;
+
+
+result.innerHTML =
+converted.toFixed(2) + " " + to.value +
+"<br><small>Live exchange rate 🌐</small>";
+
+
+
+}
+
+catch(error){
+
+result.innerHTML="Unable to get live rates ❌";
+
+}
+
+
+}
+
+
+
+function swapCurrency(){
+
+let temp = from.value;
+
+from.value = to.value;
+
+to.value = temp;
+
+}
+
+
+</script>
+
+</body>
+</html>

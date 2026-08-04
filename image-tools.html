@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Tools - ToolNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#e3f2fd,#ffffff);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+background:#fff;
+width:100%;
+max-width:500px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+text-align:center;
+}
+
+h1{
+color:#1565c0;
+margin-bottom:20px;
+}
+
+input[type=file]{
+width:100%;
+padding:12px;
+border:2px dashed #1565c0;
+border-radius:12px;
+background:#f5faff;
+cursor:pointer;
+}
+
+#preview{
+margin-top:20px;
+display:none;
+}
+
+#preview img{
+width:100%;
+max-height:320px;
+object-fit:contain;
+border-radius:12px;
+border:1px solid #ddd;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:#1565c0;
+color:#fff;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#0d47a1;
+}
+
+.home{
+display:block;
+margin-top:20px;
+text-decoration:none;
+color:#1565c0;
+font-weight:600;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🖼️ Image Tools</h1>
+
+<input type="file" id="imageInput" accept="image/*">
+
+<div id="preview">
+<img id="previewImage">
+</div>
+
+<button onclick="downloadImage()">Download Image</button>
+
+<a href="../index.html" class="home">← Back to Home</a>
+
+</div>
+
+<script>
+
+const imageInput=document.getElementById("imageInput");
+const preview=document.getElementById("preview");
+const previewImage=document.getElementById("previewImage");
+
+imageInput.addEventListener("change",function(){
+
+const file=this.files[0];
+
+if(file){
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+preview.style.display="block";
+previewImage.src=e.target.result;
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+function downloadImage(){
+
+if(previewImage.src==""){
+
+alert("Please upload an image first.");
+return;
+
+}
+
+const link=document.createElement("a");
+link.href=previewImage.src;
+link.download="ToolNova_Image";
+link.click();
+
+}
+
+</script>
+
+</body>
+</html>

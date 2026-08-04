@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GST Calculator - ToolNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f766e,#14b8a6);
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:430px;
+background:#fff;
+padding:30px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+h1{
+text-align:center;
+color:#0f766e;
+margin-bottom:25px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-weight:600;
+}
+
+input,select{
+width:100%;
+padding:14px;
+border:1px solid #ddd;
+border-radius:12px;
+font-size:16px;
+margin-bottom:18px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#0f766e;
+color:#fff;
+font-size:17px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+opacity:.9;
+}
+
+.result{
+margin-top:20px;
+padding:18px;
+background:#f1f5f9;
+border-radius:12px;
+font-size:18px;
+font-weight:600;
+text-align:center;
+line-height:1.8;
+}
+
+.home{
+display:block;
+margin-top:20px;
+text-align:center;
+text-decoration:none;
+font-weight:600;
+color:#0f766e;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧾 GST Calculator</h1>
+
+<label>Amount</label>
+<input type="number" id="amount" placeholder="Enter Amount">
+
+<label>GST Rate</label>
+<select id="gst">
+
+<option value="5">5%</option>
+<option value="12">12%</option>
+<option value="18" selected>18%</option>
+<option value="28">28%</option>
+
+</select>
+
+<label>Calculation Type</label>
+<select id="type">
+
+<option value="add">Add GST</option>
+<option value="remove">Remove GST</option>
+
+</select>
+
+<button id="calculate">
+Calculate GST
+</button>
+
+<div class="result" id="result">
+
+Result will appear here
+
+</div>
+
+<a href="../index.html" class="home">
+← Back to Home
+</a>
+
+</div>
+
+<script>
+
+const amount = document.getElementById("amount");
+const gst = document.getElementById("gst");
+const type = document.getElementById("type");
+const result = document.getElementById("result");
+
+document.getElementById("calculate").addEventListener("click", calculateGST);
+
+function calculateGST(){
+
+let price = parseFloat(amount.value);
+
+if(isNaN(price) || price<=0){
+
+result.innerHTML="Please enter a valid amount.";
+return;
+
+}
+
+let rate = parseFloat(gst.value);
+
+if(type.value==="add"){
+
+let gstAmount = price*rate/100;
+let total = price+gstAmount;
+
+result.innerHTML=
+`
+Amount: ₹${price.toFixed(2)}<br>
+GST (${rate}%): ₹${gstAmount.toFixed(2)}<br>
+<b>Total: ₹${total.toFixed(2)}</b>
+`;
+
+}
+
+else{
+
+let original = price/(1+rate/100);
+let gstAmount = price-original;
+
+result.innerHTML=
+`
+Original Amount: ₹${original.toFixed(2)}<br>
+GST (${rate}%): ₹${gstAmount.toFixed(2)}<br>
+<b>Total: ₹${price.toFixed(2)}</b>
+`;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

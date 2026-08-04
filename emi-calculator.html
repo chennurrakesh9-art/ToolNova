@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EMI Calculator - ToolNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#1e3a8a,#2563eb);
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:430px;
+background:#fff;
+padding:30px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+h1{
+text-align:center;
+color:#2563eb;
+margin-bottom:25px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-weight:600;
+color:#333;
+}
+
+input{
+width:100%;
+padding:14px;
+border:1px solid #ddd;
+border-radius:12px;
+font-size:16px;
+margin-bottom:18px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:#fff;
+font-size:17px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+opacity:.9;
+}
+
+.result{
+margin-top:20px;
+padding:18px;
+background:#f1f5f9;
+border-radius:12px;
+font-size:17px;
+line-height:1.8;
+text-align:center;
+}
+
+.home{
+display:block;
+margin-top:20px;
+text-align:center;
+text-decoration:none;
+font-weight:600;
+color:#2563eb;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💰 EMI Calculator</h1>
+
+<label>Loan Amount (₹)</label>
+<input type="number" id="loan" placeholder="Enter Loan Amount">
+
+<label>Annual Interest Rate (%)</label>
+<input type="number" id="rate" placeholder="Enter Interest Rate">
+
+<label>Loan Tenure (Years)</label>
+<input type="number" id="years" placeholder="Enter Loan Years">
+
+<button id="calculate">
+Calculate EMI
+</button>
+
+<div class="result" id="result">
+Your EMI details will appear here
+</div>
+
+<a href="../index.html" class="home">
+← Back to Home
+</a>
+
+</div>
+
+<script>
+
+const loan = document.getElementById("loan");
+const rate = document.getElementById("rate");
+const years = document.getElementById("years");
+const result = document.getElementById("result");
+
+document.getElementById("calculate").addEventListener("click", calculateEMI);
+
+function calculateEMI(){
+
+let P = parseFloat(loan.value);
+let annualRate = parseFloat(rate.value);
+let Y = parseFloat(years.value);
+
+if(isNaN(P) || isNaN(annualRate) || isNaN(Y) || P<=0 || annualRate<=0 || Y<=0){
+
+result.innerHTML = "Please enter valid values.";
+return;
+
+}
+
+let R = annualRate / 12 / 100;
+let N = Y * 12;
+
+let EMI = (P * R * Math.pow(1+R,N)) /
+          (Math.pow(1+R,N)-1);
+
+let totalPayment = EMI * N;
+let totalInterest = totalPayment - P;
+
+result.innerHTML = `
+<b>Monthly EMI</b><br>
+₹ ${EMI.toFixed(2)}<br><br>
+
+<b>Total Interest</b><br>
+₹ ${totalInterest.toFixed(2)}<br><br>
+
+<b>Total Payment</b><br>
+₹ ${totalPayment.toFixed(2)}
+`;
+
+}
+
+</script>
+
+</body>
+</html>

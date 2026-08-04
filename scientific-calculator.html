@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Scientific Calculator - ToolNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0d47a1,#42a5f5);
+    padding:20px;
+}
+
+.calculator{
+
+    width:100%;
+    max-width:420px;
+    background:#111827;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+
+}
+
+.title{
+
+    color:white;
+    text-align:center;
+    margin-bottom:20px;
+    font-size:24px;
+
+}
+
+
+#display{
+
+    width:100%;
+    height:75px;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    padding:15px;
+    font-size:30px;
+    text-align:right;
+    background:#f8fafc;
+    margin-bottom:20px;
+
+}
+
+
+.buttons{
+
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+
+}
+
+
+button{
+
+    height:55px;
+    border:none;
+    border-radius:12px;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+
+}
+
+
+button:hover{
+
+    transform:scale(.95);
+
+}
+
+
+.number{
+
+    background:#ffffff;
+    color:#111;
+
+}
+
+
+.operator{
+
+    background:#2563eb;
+    color:white;
+
+}
+
+
+.function{
+
+    background:#f59e0b;
+    color:white;
+
+}
+
+
+.clear{
+
+    background:#dc2626;
+    color:white;
+
+}
+
+
+.equal{
+
+    background:#16a34a;
+    color:white;
+
+}
+
+
+.home{
+
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+
+}
+
+
+@media(max-width:400px){
+
+button{
+
+height:48px;
+font-size:15px;
+
+}
+
+#display{
+
+font-size:24px;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="calculator">
+
+
+<h2 class="title">
+🧮 Scientific Calculator
+</h2>
+
+
+<input type="text" id="display" readonly>
+
+
+<div class="buttons">
+
+
+<button class="clear">AC</button>
+<button class="function">⌫</button>
+<button class="function">(</button>
+<button class="function">)</button>
+<button class="operator">÷</button>
+
+
+<button class="number">7</button>
+<button class="number">8</button>
+<button class="number">9</button>
+<button class="operator">×</button>
+<button class="function">√</button>
+
+
+<button class="number">4</button>
+<button class="number">5</button>
+<button class="number">6</button>
+<button class="operator">−</button>
+<button class="function">x²</button>
+
+
+<button class="number">1</button>
+<button class="number">2</button>
+<button class="number">3</button>
+<button class="operator">+</button>
+<button class="function">%</button>
+
+
+<button class="number">0</button>
+<button class="number">.</button>
+<button class="function">π</button>
+<button class="equal">=</button>
+<button class="function">log</button>
+
+
+<button class="function">sin</button>
+<button class="function">cos</button>
+<button class="function">tan</button>
+<button class="function">ln</button>
+<button class="function">±</button>
+
+
+</div>
+
+
+<a href="../index.html" class="home">
+← Back to Home
+</a>
+
+
+</div>
+
+<script>
+
+const display = document.getElementById("display");
+
+document.querySelectorAll(".buttons button").forEach(button => {
+
+button.addEventListener("click",()=>{
+
+let value = button.innerText;
+
+
+switch(value){
+
+
+case "AC":
+
+display.value="";
+break;
+
+
+
+case "⌫":
+
+display.value = display.value.slice(0,-1);
+break;
+
+
+
+case "=":
+
+try{
+
+let expression = display.value
+.replace(/×/g,"*")
+.replace(/÷/g,"/")
+.replace(/−/g,"-")
+.replace(/%/g,"/100");
+
+
+display.value = eval(expression);
+
+}
+
+catch{
+
+display.value="Error";
+
+}
+
+break;
+
+
+
+case "π":
+
+display.value += Math.PI;
+
+break;
+
+
+
+case "√":
+
+try{
+
+display.value = Math.sqrt(eval(display.value));
+
+}
+
+catch{
+
+display.value="Error";
+
+}
+
+break;
+
+
+
+case "x²":
+
+try{
+
+display.value = Math.pow(eval(display.value),2);
+
+}
+
+catch{
+
+display.value="Error";
+
+}
+
+break;
+
+
+
+case "log":
+
+try{
+
+display.value = Math.log10(eval(display.value));
+
+}
+
+catch{
+
+display.value="Error";
+
+}
+
+break;
+
+
+
+case "ln":
+
+try{
+
+display.value = Math.log(eval(display.value));
+
+}
+
+catch{
+
+display.value="Error";
+
+}
+
+break;
+
+
+
+case "sin":
+
+try{
+
+display.value = Math.sin(eval(display.value)*Math.PI/180);
+
+}
+
+catch{
+
+display.value="Error";
+
+}
+
+break;
+
+
+
+case "cos":
+
+try{
+
+display.value = Math.cos(eval(display.value)*Math.PI/180);
+
+}
+
+catch{
+
+display.value="Error";
+
+}
+
+break;
+
+
+
+case "tan":
+
+try{
+
+display.value = Math.tan(eval(display.value)*Math.PI/180);
+
+}
+
+catch{
+
+display.value="Error";
+
+}
+
+break;
+
+
+
+case "±":
+
+try{
+
+display.value = eval(display.value) * -1;
+
+}
+
+catch{
+
+display.value="Error";
+
+}
+
+break;
+
+
+
+default:
+
+display.value += value;
+
+}
+
+
+});
+
+
+});
+
+</script>
+
+
+</body>
+</html>

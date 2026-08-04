@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Countdown Timer - ToolNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#1565c0,#42a5f5);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+background:#fff;
+width:100%;
+max-width:430px;
+padding:35px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,.2);
+text-align:center;
+}
+
+h1{
+color:#1565c0;
+margin-bottom:25px;
+}
+
+.inputs{
+display:flex;
+gap:10px;
+margin-bottom:25px;
+}
+
+.inputs input{
+width:100%;
+padding:14px;
+font-size:18px;
+text-align:center;
+border:2px solid #ddd;
+border-radius:10px;
+outline:none;
+}
+
+.inputs input:focus{
+border-color:#1565c0;
+}
+
+#display{
+font-size:42px;
+font-weight:bold;
+color:#222;
+margin:25px 0;
+letter-spacing:2px;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:10px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+color:#fff;
+}
+
+.start{
+background:#2e7d32;
+}
+
+.pause{
+background:#f9a825;
+}
+
+.reset{
+background:#d32f2f;
+}
+
+button:hover{
+opacity:.9;
+}
+
+a{
+display:block;
+margin-top:25px;
+text-decoration:none;
+color:#1565c0;
+font-weight:600;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⏳ Countdown Timer</h1>
+
+<div class="inputs">
+
+<input type="number" id="hours" placeholder="HH" min="0">
+
+<input type="number" id="minutes" placeholder="MM" min="0" max="59">
+
+<input type="number" id="seconds" placeholder="SS" min="0" max="59">
+
+</div>
+
+<div id="display">00:00:00</div>
+
+<div class="buttons">
+
+<button class="start" onclick="startTimer()">▶ Start</button>
+
+<button class="pause" onclick="pauseTimer()">⏸ Pause</button>
+
+<button class="reset" onclick="resetTimer()">🔄 Reset</button>
+
+</div>
+
+<a href="../index.html">← Back to Home</a>
+
+</div>
+
+<script>
+
+let totalSeconds=0;
+let timer=null;
+
+function updateDisplay(){
+
+let hrs=Math.floor(totalSeconds/3600);
+let mins=Math.floor((totalSeconds%3600)/60);
+let secs=totalSeconds%60;
+
+document.getElementById("display").innerHTML=
+String(hrs).padStart(2,"0")+":"+
+String(mins).padStart(2,"0")+":"+
+String(secs).padStart(2,"0");
+
+}
+
+function startTimer(){
+
+if(timer!==null) return;
+
+if(totalSeconds===0){
+
+const h=parseInt(document.getElementById("hours").value)||0;
+const m=parseInt(document.getElementById("minutes").value)||0;
+const s=parseInt(document.getElementById("seconds").value)||0;
+
+totalSeconds=(h*3600)+(m*60)+s;
+
+if(totalSeconds<=0){
+alert("Please enter a valid time.");
+return;
+}
+
+}
+
+updateDisplay();
+
+timer=setInterval(function(){
+
+if(totalSeconds>0){
+
+totalSeconds--;
+updateDisplay();
+
+}else{
+
+clearInterval(timer);
+timer=null;
+
+alert("⏰ Time's Up!");
+
+}
+
+},1000);
+
+}
+
+function pauseTimer(){
+
+clearInterval(timer);
+timer=null;
+
+}
+
+function resetTimer(){
+
+clearInterval(timer);
+timer=null;
+
+totalSeconds=0;
+
+document.getElementById("hours").value="";
+document.getElementById("minutes").value="";
+document.getElementById("seconds").value="";
+
+updateDisplay();
+
+}
+
+updateDisplay();
+
+</script>
+
+</body>
+</html>
