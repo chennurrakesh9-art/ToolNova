@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Image Resizer - ToolNova</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="tool-container">
+
+<h1>🖼️ Image Resizer</h1>
+
+<p>Select an image and enter new dimensions.</p>
+
+<br>
+
+<input
+type="file"
+id="imageInput"
+accept="image/*">
+
+<input
+type="number"
+id="width"
+placeholder="Width (px)">
+
+<input
+type="number"
+id="height"
+placeholder="Height (px)">
+
+<button onclick="resizeImage()">
+Resize Image
+</button>
+
+<br><br>
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<img
+id="preview"
+style="max-width:100%;display:none;border-radius:10px;">
+
+<br><br>
+
+<a
+id="downloadBtn"
+style="display:none;"
+download="ToolNova-Resized.png">
+Download Image
+</a>
+
+<br><br>
+
+<a href="../index.html">
+← Back to Home
+</a>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

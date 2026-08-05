@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Image Converter - ToolNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#2563eb,#0f172a);
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:500px;
+background:#fff;
+padding:30px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+h1{
+text-align:center;
+color:#2563eb;
+margin-bottom:25px;
+}
+
+input,
+select{
+width:100%;
+padding:14px;
+margin-bottom:18px;
+border:1px solid #ddd;
+border-radius:12px;
+font-size:16px;
+outline:none;
+}
+
+.preview{
+text-align:center;
+margin:20px 0;
+}
+
+.preview img{
+max-width:100%;
+display:none;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:#fff;
+font-size:17px;
+font-weight:600;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+opacity:.9;
+}
+
+.download{
+display:none;
+margin-top:15px;
+text-align:center;
+padding:14px;
+background:#16a34a;
+color:#fff;
+border-radius:12px;
+text-decoration:none;
+font-weight:600;
+}
+
+.home{
+display:block;
+text-align:center;
+margin-top:20px;
+text-decoration:none;
+font-weight:600;
+color:#2563eb;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🖼️ Image Converter</h1>
+
+<input type="file" id="imageInput" accept="image/*">
+
+<select id="format">
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/webp">WebP</option>
+</select>
+
+<div class="preview">
+<img id="preview">
+</div>
+
+<button id="convertBtn">
+Convert Image
+</button>
+
+<a id="downloadBtn" class="download">
+⬇ Download Image
+</a>
+
+<a href="../index.html" class="home">
+← Back to Home
+</a>
+
+</div>
+
+<script>
+
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+const convertBtn = document.getElementById("convertBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+const format = document.getElementById("format");
+
+let image = new Image();
+
+imageInput.addEventListener("change",(e)=>{
+
+const file = e.target.files[0];
+
+if(!file) return;
+
+const reader = new FileReader();
+
+reader.onload = function(event){
+
+image.src = event.target.result;
+
+preview.src = event.target.result;
+
+preview.style.display = "block";
+
+}
+
+reader.readAsDataURL(file);
+
+});
+
+convertBtn.addEventListener("click",()=>{
+
+if(!image.src){
+
+alert("Please select an image");
+
+return;
+
+}
+
+const canvas = document.createElement("canvas");
+
+canvas.width = image.naturalWidth;
+
+canvas.height = image.naturalHeight;
+
+const ctx = canvas.getContext("2d");
+
+ctx.drawImage(image,0,0);
+
+const mimeType = format.value;
+
+const converted = canvas.toDataURL(mimeType);
+
+downloadBtn.href = converted;
+
+let ext = "png";
+
+if(mimeType==="image/jpeg") ext="jpg";
+if(mimeType==="image/webp") ext="webp";
+
+downloadBtn.download = "ToolNova_Image."+ext;
+
+downloadBtn.style.display="block";
+
+});
+
+</script>
+
+</body>
+
+</html>
