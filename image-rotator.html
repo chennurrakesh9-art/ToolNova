@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Image Rotator - ToolNova</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="tool-container">
+
+<h1>🔄 Image Rotator</h1>
+
+<p>Upload an image and rotate it 90°.</p>
+
+<input
+type="file"
+id="rotateFile"
+accept="image/*">
+
+<button onclick="rotateImage()">
+Rotate Image
+</button>
+
+<canvas id="rotateCanvas" style="display:none;"></canvas>
+
+<img
+id="rotatePreview"
+style="display:none;max-width:100%;margin-top:20px;border-radius:12px;">
+
+<button
+id="downloadRotate"
+style="display:none;margin-top:20px;">
+⬇️ Download Rotated Image
+</button>
+
+<br><br>
+
+<a href="../index.html">
+← Back to Home
+</a>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

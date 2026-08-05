@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WebP Converter - ToolNova</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="tool-container">
+
+<h1>🖼️ WebP Converter</h1>
+
+<p>Convert JPG or PNG images into WebP format.</p>
+
+<input
+type="file"
+id="webpFile"
+accept="image/png,image/jpeg">
+
+<button onclick="convertToWebP()">
+Convert to WebP
+</button>
+
+<canvas id="webpCanvas" style="display:none;"></canvas>
+
+<img
+id="webpPreview"
+style="display:none;max-width:100%;margin-top:20px;border-radius:12px;">
+
+<button
+id="downloadWebP"
+style="display:none;margin-top:20px;">
+⬇️ Download WebP
+</button>
+
+<br><br>
+
+<a href="../index.html">
+← Back to Home
+</a>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

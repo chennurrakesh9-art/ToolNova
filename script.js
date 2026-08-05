@@ -227,3 +227,251 @@ reader.onload = function(e) {
 reader.readAsDataURL(file);
 
 }
+
+// ===============================
+// PNG TO JPG CONVERTER
+// ===============================
+
+function convertPNGtoJPG() {
+
+const file = document.getElementById("pngFile").files[0];
+const preview = document.getElementById("pngPreview");
+const canvas = document.getElementById("pngCanvas");
+const downloadBtn = document.getElementById("downloadJPG");
+
+if (!file) {
+    alert("Please select a PNG image.");
+    return;
+}
+
+const reader = new FileReader();
+
+reader.onload = function(e) {
+
+    const img = new Image();
+
+    img.onload = function() {
+
+        canvas.width = img.width;
+        canvas.height = img.height;
+
+        const ctx = canvas.getContext("2d");
+
+        // White background for JPG
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.drawImage(img, 0, 0);
+
+        const jpgData = canvas.toDataURL("image/jpeg", 0.95);
+
+        preview.src = jpgData;
+        preview.style.display = "block";
+
+        downloadBtn.style.display = "block";
+
+        downloadBtn.onclick = function() {
+
+            const link = document.createElement("a");
+            link.href = jpgData;
+            link.download = "ToolNova-Converted.jpg";
+            link.click();
+
+        };
+
+    };
+
+    img.src = e.target.result;
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+// ===============================
+// WEBP CONVERTER
+// ===============================
+
+function convertToWebP() {
+
+const file = document.getElementById("webpFile").files[0];
+const preview = document.getElementById("webpPreview");
+const canvas = document.getElementById("webpCanvas");
+const downloadBtn = document.getElementById("downloadWebP");
+
+if (!file) {
+    alert("Please select a JPG or PNG image.");
+    return;
+}
+
+const reader = new FileReader();
+
+reader.onload = function(e) {
+
+    const img = new Image();
+
+    img.onload = function() {
+
+        canvas.width = img.width;
+        canvas.height = img.height;
+
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+
+        const webpData = canvas.toDataURL("image/webp", 0.9);
+
+        preview.src = webpData;
+        preview.style.display = "block";
+
+        downloadBtn.style.display = "block";
+
+        downloadBtn.onclick = function() {
+
+            const link = document.createElement("a");
+            link.href = webpData;
+            link.download = "ToolNova-Converted.webp";
+            link.click();
+
+        };
+
+    };
+
+    img.src = e.target.result;
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+// ===============================
+// IMAGE CROPPER
+// ===============================
+
+function cropImage() {
+
+const file = document.getElementById("cropFile").files[0];
+const preview = document.getElementById("cropPreview");
+const canvas = document.getElementById("cropCanvas");
+const downloadBtn = document.getElementById("downloadCrop");
+
+if (!file) {
+    alert("Please select an image.");
+    return;
+}
+
+const reader = new FileReader();
+
+reader.onload = function(e) {
+
+    const img = new Image();
+
+    img.onload = function() {
+
+        const size = Math.min(img.width, img.height);
+
+        canvas.width = size;
+        canvas.height = size;
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.drawImage(
+            img,
+            (img.width - size) / 2,
+            (img.height - size) / 2,
+            size,
+            size,
+            0,
+            0,
+            size,
+            size
+        );
+
+        const croppedData = canvas.toDataURL("image/png");
+
+        preview.src = croppedData;
+        preview.style.display = "block";
+
+        downloadBtn.style.display = "block";
+
+        downloadBtn.onclick = function() {
+            const link = document.createElement("a");
+            link.href = croppedData;
+            link.download = "ToolNova-Cropped.png";
+            link.click();
+        };
+
+    };
+
+    img.src = e.target.result;
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+// ===============================
+// IMAGE ROTATOR
+// ===============================
+
+function rotateImage() {
+
+const file = document.getElementById("rotateFile").files[0];
+const preview = document.getElementById("rotatePreview");
+const canvas = document.getElementById("rotateCanvas");
+const downloadBtn = document.getElementById("downloadRotate");
+
+if (!file) {
+    alert("Please select an image.");
+    return;
+}
+
+const reader = new FileReader();
+
+reader.onload = function(e) {
+
+    const img = new Image();
+
+    img.onload = function() {
+
+        canvas.width = img.height;
+        canvas.height = img.width;
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(90 * Math.PI / 180);
+
+        ctx.drawImage(
+            img,
+            -img.width / 2,
+            -img.height / 2
+        );
+
+        const rotatedData = canvas.toDataURL("image/png");
+
+        preview.src = rotatedData;
+        preview.style.display = "block";
+
+        downloadBtn.style.display = "block";
+
+        downloadBtn.onclick = function() {
+
+            const link = document.createElement("a");
+            link.href = rotatedData;
+            link.download = "ToolNova-Rotated.png";
+            link.click();
+
+        };
+
+    };
+
+    img.src = e.target.result;
+
+};
+
+reader.readAsDataURL(file);
+
+}

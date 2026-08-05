@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Image Cropper - ToolNova</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="tool-container">
+
+<h1>✂️ Image Cropper</h1>
+
+<p>Upload an image to crop it.</p>
+
+<input
+type="file"
+id="cropFile"
+accept="image/*">
+
+<button onclick="cropImage()">
+Crop Image
+</button>
+
+<canvas id="cropCanvas" style="display:none;"></canvas>
+
+<img
+id="cropPreview"
+style="display:none;max-width:100%;margin-top:20px;border-radius:12px;">
+
+<button
+id="downloadCrop"
+style="display:none;margin-top:20px;">
+⬇️ Download Cropped Image
+</button>
+
+<br><br>
+
+<a href="../index.html">
+← Back to Home
+</a>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>
