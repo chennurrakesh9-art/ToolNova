@@ -312,3 +312,18 @@ grid-template-columns:1fr;
     color:#fff;
     cursor:pointer;
 }
+
+.card{
+    text-decoration:none;
+    color:#fff;
+}
+
+.card h3{
+    color:#fff;
+    text-decoration:none;
+}
+
+.card p{
+    color:#cbd5e1;
+    text-decoration:none;
+}
