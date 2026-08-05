@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JPG to PNG Converter - ToolNova</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="tool-container">
+
+<h1>🖼 JPG to PNG Converter</h1>
+
+<p>Select a JPG image and convert it to PNG.</p>
+
+<input
+type="file"
+id="jpgFile"
+accept=".jpg,.jpeg,image/jpeg">
+
+<button onclick="convertJPGtoPNG()">
+Convert to PNG
+</button>
+
+<canvas id="jpgCanvas" style="display:none;"></canvas>
+
+<img
+id="jpgPreview"
+style="display:none;max-width:100%;margin-top:20px;border-radius:12px;">
+
+<button
+id="downloadPNG"
+style="display:none;margin-top:20px;">
+⬇️ Download PNG
+</button>
+
+<br><br>
+
+<a href="../index.html">
+← Back to Home
+</a>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

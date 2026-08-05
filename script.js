@@ -171,3 +171,59 @@ result.innerHTML = `
 `;
 
 }
+
+// ===============================
+// JPG TO PNG CONVERTER
+// ===============================
+
+function convertJPGtoPNG() {
+
+const file = document.getElementById("jpgFile").files[0];
+const preview = document.getElementById("jpgPreview");
+const canvas = document.getElementById("jpgCanvas");
+const downloadBtn = document.getElementById("downloadPNG");
+
+if (!file) {
+    alert("Please select a JPG image.");
+    return;
+}
+
+const reader = new FileReader();
+
+reader.onload = function(e) {
+
+    const img = new Image();
+
+    img.onload = function() {
+
+        canvas.width = img.width;
+        canvas.height = img.height;
+
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+
+        const pngData = canvas.toDataURL("image/png");
+
+        preview.src = pngData;
+        preview.style.display = "block";
+
+        downloadBtn.style.display = "block";
+
+        downloadBtn.onclick = function() {
+
+            const link = document.createElement("a");
+            link.href = pngData;
+            link.download = "ToolNova-Converted.png";
+            link.click();
+
+        };
+
+    };
+
+    img.src = e.target.result;
+
+};
+
+reader.readAsDataURL(file);
+
+}
