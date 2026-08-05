@@ -327,3 +327,76 @@ grid-template-columns:1fr;
     color:#cbd5e1;
     text-decoration:none;
 }
+
+/* ===== IMAGE COMPRESSOR ===== */
+
+#imageFile{
+    width:100%;
+    padding:15px;
+    border:2px dashed #38bdf8;
+    border-radius:10px;
+    background:#fff;
+    color:#000;
+    cursor:pointer;
+    margin-bottom:20px;
+}
+
+#result{
+    margin-top:20px;
+    font-size:18px;
+    color:#38bdf8;
+    word-break:break-word;
+}
+
+/* ===== PDF SPLITTER ===== */
+
+.tool-container{
+    max-width:450px;
+    margin:50px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.tool-container h1{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.tool-container p{
+    color:#666;
+    margin-bottom:20px;
+}
+
+.tool-container input{
+    width:100%;
+    padding:12px;
+    border:2px dashed #2563eb;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.tool-container button{
+    width:100%;
+    padding:14px;
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.tool-container button:hover{
+    background:#1d4ed8;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    text-decoration:none;
+    color:#2563eb;
+    font-weight:600;
+}

@@ -60,3 +60,101 @@ function mergePDFs() {
 alert("🚧 PDF Merge feature is under development.");
 
 }
+
+// ===== IMAGE COMPRESSOR =====
+
+function compressImage() {
+
+const file = document.getElementById("imageFile").files[0];
+const result = document.getElementById("result");
+
+if (!file) {
+    result.innerHTML = "⚠️ Please select an image.";
+    return;
+}
+
+const originalKB = (file.size / 1024).toFixed(2);
+const estimatedKB = (file.size * 0.7 / 1024).toFixed(2);
+
+result.innerHTML = `
+✅ Image selected successfully.<br><br>
+📁 Original Size: <b>${originalKB} KB</b><br>
+🗜️ Estimated Compressed Size: <b>${estimatedKB} KB</b><br><br>
+🚀 Real compression feature will be added in the next update.
+`;
+
+}
+
+// ===== IMAGE RESIZER =====
+
+function resizeImage(){
+
+const file=document.getElementById("imageInput").files[0];
+const width=document.getElementById("width").value;
+const height=document.getElementById("height").value;
+
+const preview=document.getElementById("preview");
+const canvas=document.getElementById("canvas");
+const downloadBtn=document.getElementById("downloadBtn");
+
+if(!file || !width || !height){
+
+alert("Please select an image and enter width & height.");
+
+return;
+
+}
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+const img=new Image();
+
+img.onload=function(){
+
+canvas.width=width;
+canvas.height=height;
+
+const ctx=canvas.getContext("2d");
+
+ctx.drawImage(img,0,0,width,height);
+
+const resized=canvas.toDataURL("image/png");
+
+preview.src=resized;
+preview.style.display="block";
+
+downloadBtn.href=resized;
+downloadBtn.style.display="inline-block";
+
+};
+
+img.src=e.target.result;
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+// ===== PDF SPLITTER =====
+
+function splitPDF() {
+
+const file = document.getElementById("pdfSplitFile").files[0];
+const result = document.getElementById("splitResult");
+
+if (!file) {
+    result.innerHTML = "⚠️ Please select a PDF file.";
+    return;
+}
+
+result.innerHTML = `
+✅ PDF Selected Successfully.<br><br>
+📄 File: <b>${file.name}</b><br>
+📦 Size: <b>${(file.size/1024).toFixed(2)} KB</b><br><br>
+🚀 PDF Split feature will be added in the next update.
+`;
+
+}
