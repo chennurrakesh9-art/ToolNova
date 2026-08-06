@@ -628,3 +628,121 @@ result.innerHTML = `
 `;
 
 }
+
+// ===============================
+// SEARCH TOOLS
+// ===============================
+
+function searchTools() {
+
+const input = document.getElementById("searchInput");
+const filter = input.value.toLowerCase();
+
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card => {
+
+const title = card.querySelector("h3").textContent.toLowerCase();
+
+if (title.includes(filter)) {
+    card.style.display = "block";
+} else {
+    card.style.display = "none";
+}
+
+});
+
+}
+
+// ===============================
+// FILTER TOOLS
+// ===============================
+
+function filterTools(category){
+
+alert(category + " category filter will be added in the next update.");
+
+}
+
+// ===============================
+// DARK / LIGHT MODE
+// ===============================
+
+function toggleTheme() {
+
+document.body.classList.toggle("light-mode");
+
+const btn = document.getElementById("themeToggle");
+
+if(document.body.classList.contains("light-mode")){
+
+btn.innerHTML = "☀️";
+localStorage.setItem("theme","light");
+
+}else{
+
+btn.innerHTML = "🌙";
+localStorage.setItem("theme","dark");
+
+}
+
+}
+
+// Load saved theme
+
+window.addEventListener("load",function(){
+
+const savedTheme = localStorage.getItem("theme");
+const btn = document.getElementById("themeToggle");
+
+if(savedTheme==="light"){
+
+document.body.classList.add("light-mode");
+
+if(btn){
+btn.innerHTML="☀️";
+}
+
+}
+
+});
+
+// ===============================
+// FAVORITE TOOLS
+// ===============================
+
+function addFavorite(toolName){
+
+const favoriteBox = document.getElementById("favoriteTools");
+
+if(!favoriteBox) return;
+
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+if(!favorites.includes(toolName)){
+    favorites.push(toolName);
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+}
+
+showFavorites();
+
+}
+
+function showFavorites(){
+
+const favoriteBox = document.getElementById("favoriteTools");
+
+if(!favoriteBox) return;
+
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+if(favorites.length === 0){
+    favoriteBox.innerHTML = "<p>No favorite tools yet.</p>";
+    return;
+}
+
+favoriteBox.innerHTML = favorites.map(tool => `⭐ ${tool}`).join("<br>");
+
+}
+
+window.addEventListener("load", showFavorites);

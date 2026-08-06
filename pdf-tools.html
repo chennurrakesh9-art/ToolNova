@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>PDF Tools - ToolNova</title>
+<title>Image to PDF - ToolNova</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <style>
+
 *{
 margin:0;
 padding:0;
@@ -17,66 +21,74 @@ font-family:'Poppins',sans-serif;
 }
 
 body{
-background:linear-gradient(135deg,#e3f2fd,#ffffff);
-min-height:100vh;
+background:linear-gradient(135deg,#2563eb,#0f172a);
 display:flex;
 justify-content:center;
 align-items:center;
+min-height:100vh;
 padding:20px;
 }
 
 .container{
-background:#fff;
 width:100%;
 max-width:500px;
+background:#fff;
 padding:30px;
 border-radius:20px;
-text-align:center;
-box-shadow:0 10px 30px rgba(0,0,0,.15);
+box-shadow:0 15px 35px rgba(0,0,0,.3);
 }
 
 h1{
-color:#1565c0;
+text-align:center;
+color:#2563eb;
 margin-bottom:20px;
 }
 
-input{
+input[type=file]{
 width:100%;
 padding:12px;
-border:2px dashed #1565c0;
-border-radius:10px;
-margin:20px 0;
+border:2px dashed #2563eb;
+border-radius:12px;
+margin-bottom:20px;
+}
+
+#preview{
+display:grid;
+gap:10px;
+margin-bottom:20px;
+}
+
+#preview img{
+width:100%;
+border-radius:12px;
 }
 
 button{
 width:100%;
-padding:14px;
-background:#1565c0;
-color:#fff;
+padding:15px;
 border:none;
-border-radius:10px;
-font-size:16px;
+border-radius:12px;
+background:#2563eb;
+color:#fff;
+font-size:18px;
 font-weight:600;
 cursor:pointer;
+margin-top:10px;
 }
 
 button:hover{
-background:#0d47a1;
+opacity:.9;
 }
 
-#status{
-margin-top:20px;
-font-weight:600;
-color:#333;
-}
-
-a{
+.home{
 display:block;
-margin-top:25px;
+text-align:center;
+margin-top:20px;
 text-decoration:none;
-color:#1565c0;
 font-weight:600;
+color:#2563eb;
 }
+
 </style>
 
 </head>
@@ -85,41 +97,118 @@ font-weight:600;
 
 <div class="container">
 
-<h1>📄 PDF Tools</h1>
+<h1>📄 Image to PDF Converter</h1>
 
-<p>Select an image to prepare for PDF conversion.</p>
+<input
+type="file"
+id="images"
+accept="image/*"
+multiple>
 
-<input type="file" id="imageInput" accept="image/*">
+<div id="preview"></div>
 
-<button onclick="preparePDF()">
-Prepare Image
+<button onclick="createPDF()">
+📥 Convert to PDF
 </button>
 
-<div id="status">
-No image selected.
-</div>
-
-<a href="../index.html">← Back to Home</a>
+<a href="../index.html" class="home">
+← Back to Home
+</a>
 
 </div>
 
 <script>
 
-function preparePDF(){
+const preview = document.getElementById("preview");
+const imageInput = document.getElementById("images");
 
-const file=document.getElementById("imageInput").files[0];
+let files = [];
 
-if(!file){
-alert("Please select an image.");
+imageInput.addEventListener("change",(e)=>{
+
+files = [...e.target.files];
+
+preview.innerHTML = "";
+
+files.forEach(file=>{
+
+const img = document.createElement("img");
+
+img.src = URL.createObjectURL(file);
+
+preview.appendChild(img);
+
+});
+
+});
+
+async function createPDF(){
+
+if(files.length===0){
+
+alert("Please select images.");
+
 return;
+
 }
 
-document.getElementById("status").innerHTML=
-"✅ Image selected: " + file.name;
+const { jsPDF } = window.jspdf;
+
+const pdf = new jsPDF();
+
+for(let i=0;i<files.length;i++){
+
+const file = files[i];
+
+const img = new Image();
+
+await new Promise(resolve=>{
+
+img.onload = ()=>{
+
+const canvas = document.createElement("canvas");
+
+const ctx = canvas.getContext("2d");
+
+canvas.width = img.width;
+canvas.height = img.height;
+
+ctx.drawImage(img,0,0);
+
+const imgData = canvas.toDataURL("image/jpeg",1.0);
+
+const pageWidth = pdf.internal.pageSize.getWidth();
+const pageHeight = (img.height * pageWidth) / img.width;
+
+if(i>0){
+pdf.addPage();
+}
+
+pdf.addImage(
+imgData,
+"JPEG",
+0,
+0,
+pageWidth,
+pageHeight
+);
+
+resolve();
+
+};
+
+img.src = URL.createObjectURL(file);
+
+});
+
+}
+
+pdf.save("ToolNova_Image_to_PDF.pdf");
 
 }
 
 </script>
 
 </body>
+
 </html>

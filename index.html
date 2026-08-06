@@ -10,9 +10,6 @@
 
 <link rel="stylesheet" href="style.css">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet"
@@ -29,6 +26,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 <span>ToolNova</span>
 </div>
 
+<button id="themeToggle" onclick="toggleTheme()">
+🌙
+</button>
+
 <input type="checkbox" id="menu-toggle">
 
 <label for="menu-toggle" class="menu-btn">
@@ -37,17 +38,18 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 <nav class="nav-links">
 
-<a href="#">Home</a>
-<a href="#">Tools</a>
-<a href="#">Categories</a>
-<a href="#">About</a>
-<a href="#">Contact</a>
+<a href="#home">Home</a>
+<a href="#tools">Tools</a>
+<a href="#categories">Categories</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
 
 </nav>
 
 </header>
 
-<section class="hero">
+
+<section class="hero" id="home">
 
 <h1>100+ Free Online Tools</h1>
 
@@ -57,9 +59,11 @@ Fast • Secure • Mobile Friendly
 
 <div class="search-box">
 
-<input
+<input 
 type="text"
-placeholder="Search your tool...">
+id="searchInput"
+placeholder="Search tools..."
+onkeyup="searchTools()">
 
 <button>
 <i class="fa-solid fa-magnifying-glass"></i>
@@ -69,201 +73,445 @@ placeholder="Search your tool...">
 
 </section>
 
-<section class="popular">
+<!-- Categories Section -->
+
+<section class="categories" id="categories">
+
+<h2>Categories</h2>
+
+<div class="category-buttons">
+
+<button onclick="filterTools('all')">All</button>
+<button onclick="filterTools('pdf')">PDF</button>
+<button onclick="filterTools('image')">Image</button>
+<button onclick="filterTools('calculator')">Calculator</button>
+<button onclick="filterTools('text')">Text</button>
+
+</div>
+
+</section>
+
+
+<!-- Favorite Section -->
+
+<section class="favorites">
+
+<h2>⭐ Favorite Tools</h2>
+
+<p>Your favorite tools will appear here.</p>
+
+<div id="favoriteTools">
+
+<p>No favorite tools yet.</p>
+
+</div>
+
+</section>
+
+<!-- Popular Tools Section -->
+
+<section class="popular" id="tools">
 
 <h2>Popular Tools</h2>
 
-<div class="cards">
+<div class="cards" id="toolsContainer">
+
 
 <a href="Tools/age-calculator.html" class="card">
+
 <i class="fa-solid fa-calculator"></i>
+
 <h3>Age Calculator</h3>
+
+<button onclick="addFavorite('Age Calculator')">
+❤️ Add Favorite
+</button>
+
 <p>Calculate your exact age instantly.</p>
+
 </a>
+
+
 
 <a href="Tools/percentage-calculator.html" class="card">
+
 <i class="fa-solid fa-percent"></i>
+
 <h3>Percentage Calculator</h3>
+
+<button onclick="addFavorite('Percentage Calculator')">
+❤️ Add Favorite
+</button>
+
 <p>Calculate percentages easily.</p>
+
 </a>
 
+
+
 <a href="Tools/pdf-tools.html" class="card">
+
 <i class="fa-solid fa-file-pdf"></i>
+
 <h3>PDF Tools</h3>
-<p>Image to PDF Converter.</p>
+
+<button onclick="addFavorite('PDF Tools')">
+❤️ Add Favorite
+</button>
+
+<p>Manage PDF files easily.</p>
+
+</a>
+
+
+
+<a href="Tools/word-tools.html" class="card">
+
+<i class="fa-solid fa-file-word"></i>
+
+<h3>Word Tools</h3>
+
+<button onclick="addFavorite('Word Tools')">
+❤️ Add Favorite
+</button>
+
+<p>Useful text editing tools.</p>
+
+</a>
+
+
+
+<a href="Tools/image-tools.html" class="card">
+
+<i class="fa-solid fa-image"></i>
+
+<h3>Image Tools</h3>
+
+<button onclick="addFavorite('Image Tools')">
+❤️ Add Favorite
+</button>
+
+<p>Edit and optimize images.</p>
+
+</a>
+
+
+</div>
+
+</section>
+
+<!-- More Tools Section -->
+
+<section class="more-tools">
+
+<h2>More Tools</h2>
+
+<div class="cards">
+
+
+<a href="Tools/password-generator.html" class="card">
+
+<i class="fa-solid fa-lock"></i>
+
+<h3>Password Generator</h3>
+
+<p>Create strong passwords instantly.</p>
+
+</a>
+
+
+<a href="Tools/qr-generator.html" class="card">
+
+<i class="fa-solid fa-qrcode"></i>
+
+<h3>QR Code Generator</h3>
+
+<p>Generate QR codes quickly.</p>
+
+</a>
+
+
+<a href="Tools/word-counter.html" class="card">
+
+<i class="fa-solid fa-file-lines"></i>
+
+<h3>Word Counter</h3>
+
+<p>Count words and characters.</p>
+
 </a>
 
 <a href="Tools/pdf-merge.html" class="card">
-    <i class="fa-solid fa-file-circle-plus"></i>
-    <h3>PDF Merge</h3>
-    <p>Merge multiple PDF files into one.</p>
+
+<i class="fa-solid fa-file-circle-plus"></i>
+
+<h3>PDF Merge</h3>
+
+<p>Merge multiple PDF files into one.</p>
+
 </a>
+
 
 <a href="Tools/pdf-split.html" class="card">
-    <i class="fa-solid fa-scissors"></i>
-    <h3>PDF Splitter</h3>
-    <p>Split PDF pages into separate files.</p>
+
+<i class="fa-solid fa-scissors"></i>
+
+<h3>PDF Splitter</h3>
+
+<p>Split PDF pages easily.</p>
+
 </a>
+
 
 <a href="Tools/pdf-to-jpg.html" class="card">
-    <i class="fa-solid fa-file-image"></i>
-    <h3>PDF to JPG</h3>
-    <p>Convert PDF pages into JPG images.</p>
+
+<i class="fa-solid fa-file-image"></i>
+
+<h3>PDF to JPG</h3>
+
+<p>Convert PDF pages into images.</p>
+
 </a>
+
 
 <a href="Tools/jpg-to-pdf.html" class="card">
-    <i class="fa-solid fa-file-pdf"></i>
-    <h3>JPG to PDF</h3>
-    <p>Convert JPG images into PDF files.</p>
+
+<i class="fa-solid fa-file-pdf"></i>
+
+<h3>JPG to PDF</h3>
+
+<p>Convert images into PDF files.</p>
+
 </a>
+
 
 <a href="Tools/pdf-compressor.html" class="card">
-    <i class="fa-solid fa-file-zipper"></i>
-    <h3>PDF Compressor</h3>
-    <p>Compress PDF files to reduce file size.</p>
+
+<i class="fa-solid fa-file-zipper"></i>
+
+<h3>PDF Compressor</h3>
+
+<p>Compress PDF files easily.</p>
+
 </a>
+
 
 <a href="Tools/pdf-lock.html" class="card">
-    <i class="fa-solid fa-lock"></i>
-    <h3>PDF Lock</h3>
-    <p>Protect your PDF with a password.</p>
+
+<i class="fa-solid fa-lock"></i>
+
+<h3>PDF Lock</h3>
+
+<p>Protect PDF with password.</p>
+
 </a>
+
 
 <a href="Tools/pdf-unlock.html" class="card">
-    <i class="fa-solid fa-lock-open"></i>
-    <h3>PDF Unlock</h3>
-    <p>Remove password protection from PDF files.</p>
-</a>
 
-<a href="Tools/image-resizer.html" class="card">
-    <i class="fa-solid fa-expand"></i>
-    <h3>Image Resizer</h3>
-    <p>Resize images to any dimensions.</p>
+<i class="fa-solid fa-lock-open"></i>
+
+<h3>PDF Unlock</h3>
+
+<p>Unlock protected PDF files.</p>
+
 </a>
 
 <a href="Tools/image-compressor.html" class="card">
-<i class="fa-solid fa-image"></i>
+
+<i class="fa-solid fa-compress"></i>
+
 <h3>Image Compressor</h3>
-<p>Compress JPG, PNG & WebP images.</p>
+
+<p>Compress JPG, PNG and WebP images.</p>
+
 </a>
+
+
+<a href="Tools/image-resizer.html" class="card">
+
+<i class="fa-solid fa-expand"></i>
+
+<h3>Image Resizer</h3>
+
+<p>Resize images to any dimensions.</p>
+
+</a>
+
 
 <a href="Tools/image-converter.html" class="card">
-    <i class="fa-solid fa-repeat"></i>
-    <h3>Image Converter</h3>
-    <p>Convert JPG, PNG & WebP images.</p>
+
+<i class="fa-solid fa-repeat"></i>
+
+<h3>Image Converter</h3>
+
+<p>Convert images between formats.</p>
+
 </a>
+
 
 <a href="Tools/jpg-to-png.html" class="card">
-    <i class="fa-solid fa-file-image"></i>
-    <h3>JPG to PNG</h3>
-    <p>Convert JPG images into PNG format.</p>
+
+<i class="fa-solid fa-file-image"></i>
+
+<h3>JPG to PNG</h3>
+
+<p>Convert JPG images to PNG.</p>
+
 </a>
+
 
 <a href="Tools/png-to-jpg.html" class="card">
-    <i class="fa-solid fa-file-image"></i>
-    <h3>PNG to JPG</h3>
-    <p>Convert PNG images into JPG format.</p>
+
+<i class="fa-solid fa-file-image"></i>
+
+<h3>PNG to JPG</h3>
+
+<p>Convert PNG images to JPG.</p>
+
 </a>
+
 
 <a href="Tools/webp-converter.html" class="card">
-    <i class="fa-solid fa-images"></i>
-    <h3>WebP Converter</h3>
-    <p>Convert JPG & PNG images to WebP.</p>
+
+<i class="fa-solid fa-images"></i>
+
+<h3>WebP Converter</h3>
+
+<p>Convert images to WebP format.</p>
+
 </a>
+
 
 <a href="Tools/image-cropper.html" class="card">
-    <i class="fa-solid fa-crop-simple"></i>
-    <h3>Image Cropper</h3>
-    <p>Crop images quickly and easily.</p>
+
+<i class="fa-solid fa-crop-simple"></i>
+
+<h3>Image Cropper</h3>
+
+<p>Crop images quickly.</p>
+
 </a>
+
 
 <a href="Tools/image-rotator.html" class="card">
-    <i class="fa-solid fa-rotate-right"></i>
-    <h3>Image Rotator</h3>
-    <p>Rotate images by 90 degrees instantly.</p>
-</a>
 
-<a href="Tools/word-tools.html" class="card">
-<i class="fa-solid fa-file-word"></i>
-<h3>Word Tools</h3>
-<p>Uppercase, Lowercase, Copy & More.</p>
-</a>
+<i class="fa-solid fa-rotate-right"></i>
 
-<a href="Tools/qr-generator.html" class="card">
-<i class="fa-solid fa-qrcode"></i>
-<h3>QR Code Generator</h3>
-<p>Create QR codes instantly.</p>
-</a>
+<h3>Image Rotator</h3>
 
-<a href="Tools/password-generator.html" class="card">
-<i class="fa-solid fa-lock"></i>
-<h3>Password Generator</h3>
-<p>Create secure passwords instantly.</p>
-</a>
+<p>Rotate images easily.</p>
 
-<a href="Tools/word-counter.html" class="card">
-<i class="fa-solid fa-file-lines"></i>
-<h3>Word Counter</h3>
-<p>Count words and characters instantly.</p>
 </a>
 
 <a href="Tools/bmi-calculator.html" class="card">
-<i class="fa-solid fa-heart-pulse"></i>
+
+<i class="fa-solid fa-weight-scale"></i>
+
 <h3>BMI Calculator</h3>
-<p>Check your Body Mass Index.</p>
+
+<p>Calculate your Body Mass Index.</p>
+
 </a>
 
-<a href="Tools/stopwatch.html" class="card">
-<i class="fa-solid fa-stopwatch"></i>
-<h3>Stopwatch</h3>
-<p>Measure time accurately.</p>
+
+<a href="Tools/password-generator.html" class="card">
+
+<i class="fa-solid fa-key"></i>
+
+<h3>Password Generator</h3>
+
+<p>Create strong random passwords.</p>
+
 </a>
 
-<a href="Tools/countdown-timer.html" class="card">
-<i class="fa-solid fa-hourglass-half"></i>
-<h3>Countdown Timer</h3>
-<p>Set and track countdowns easily.</p>
+
+<a href="Tools/qr-generator.html" class="card">
+
+<i class="fa-solid fa-qrcode"></i>
+
+<h3>QR Code Generator</h3>
+
+<p>Create QR codes instantly.</p>
+
 </a>
 
-<a href="Tools/unit-converter.html" class="card">
-<i class="fa-solid fa-ruler-combined"></i>
-<h3>Unit Converter</h3>
-<p>Convert Length, Weight & Temperature.</p>
-</a>
 
-<a href="Tools/emi-calculator.html" class="card">
-<i class="fa-solid fa-money-check-dollar"></i>
-<h3>EMI Calculator</h3>
-<p>Calculate your monthly loan EMI.</p>
-</a>
+<a href="Tools/word-counter.html" class="card">
 
-<a href="Tools/scientific-calculator.html" class="card">
-<i class="fa-solid fa-calculator"></i>
-<h3>Scientific Calculator</h3>
-<p>Advanced calculations made easy.</p>
-</a>
+<i class="fa-solid fa-file-lines"></i>
 
-<a href="Tools/gst-calculator.html" class="card">
-<i class="fa-solid fa-receipt"></i>
-<h3>GST Calculator</h3>
-<p>Calculate GST instantly.</p>
-</a>
+<h3>Word Counter</h3>
 
-<a href="Tools/currency-converter.html" class="card">
-<i class="fa-solid fa-money-bill-transfer"></i>
-<h3>Currency Converter</h3>
-<p>Convert currencies instantly.</p>
+<p>Count words and characters.</p>
+
 </a>
 
 </div>
 
 </section>
 
+
+
+<!-- About Section -->
+
+<section class="about" id="about">
+
+<h2>About ToolNova</h2>
+
+<p>
+ToolNova is a free online tools platform where users can access
+simple, fast and useful tools like calculators, PDF tools,
+image tools and productivity tools.
+</p>
+
+</section>
+
+<!-- Contact Section -->
+
+<section class="contact" id="contact">
+
+<h2>Contact Us</h2>
+
+<p>
+Have any suggestions or feedback? Feel free to contact us.
+</p>
+
+<div class="contact-info">
+
+<p>
+<i class="fa-solid fa-envelope"></i>
+Email: chennurrakesh9@gmail.com
+</p>
+
+<p>
+<i class="fa-solid fa-globe"></i>
+Website: ToolNova
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- Footer -->
+
 <footer>
 
-<p>© 2026 ToolNova. All Rights Reserved.</p>
+<h3>ToolNova</h3>
+
+<p>
+Free Online Tools For Everyone
+</p>
+
+<p>
+© 2026 ToolNova. All Rights Reserved.
+</p>
 
 </footer>
+
+
 
 <script src="script.js"></script>
 
