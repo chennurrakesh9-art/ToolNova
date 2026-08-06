@@ -4,32 +4,44 @@
   <url>
     <loc>https://chennurrakesh9-art.github.io/ToolNova/</loc>
     <lastmod>2026-08-06</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://chennurrakesh9-art.github.io/ToolNova/age-calculator.html</loc>
+    <loc>https://chennurrakesh9-art.github.io/ToolNova/Tools/age-calculator.html</loc>
   </url>
 
   <url>
-    <loc>https://chennurrakesh9-art.github.io/ToolNova/bmi-calculator.html</loc>
+    <loc>https://chennurrakesh9-art.github.io/ToolNova/Tools/percentage-calculator.html</loc>
   </url>
 
   <url>
-    <loc>https://chennurrakesh9-art.github.io/ToolNova/percentage-calculator.html</loc>
+    <loc>https://chennurrakesh9-art.github.io/ToolNova/Tools/bmi-calculator.html</loc>
   </url>
 
   <url>
-    <loc>https://chennurrakesh9-art.github.io/ToolNova/password-generator.html</loc>
+    <loc>https://chennurrakesh9-art.github.io/ToolNova/Tools/password-generator.html</loc>
   </url>
 
   <url>
-    <loc>https://chennurrakesh9-art.github.io/ToolNova/qr-generator.html</loc>
+    <loc>https://chennurrakesh9-art.github.io/ToolNova/Tools/qr-generator.html</loc>
   </url>
 
   <url>
-    <loc>https://chennurrakesh9-art.github.io/ToolNova/word-counter.html</loc>
+    <loc>https://chennurrakesh9-art.github.io/ToolNova/Tools/word-counter.html</loc>
+  </url>
+
+  <url>
+    <loc>https://chennurrakesh9-art.github.io/ToolNova/Tools/word-tools.html</loc>
+  </url>
+
+  <url>
+    <loc>https://chennurrakesh9-art.github.io/ToolNova/Tools/pdf-tools.html</loc>
+  </url>
+
+  <url>
+    <loc>https://chennurrakesh9-art.github.io/ToolNova/Tools/image-tools.html</loc>
   </url>
 
 </urlset>
