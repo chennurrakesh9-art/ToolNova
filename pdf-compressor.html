@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PDF Compressor - ToolNova</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="tool-container">
+
+<h1>📄 PDF Compressor</h1>
+
+<p>Select a PDF file to compress.</p>
+
+<input
+type="file"
+id="pdfCompressFile"
+accept=".pdf">
+
+<button onclick="compressPDF()">
+Compress PDF
+</button>
+
+<div id="pdfCompressResult"></div>
+
+<br>
+
+<a href="../index.html">
+← Back to Home
+</a>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

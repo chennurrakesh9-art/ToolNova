@@ -475,3 +475,156 @@ reader.onload = function(e) {
 reader.readAsDataURL(file);
 
 }
+
+// ===============================
+// PDF TO JPG
+// ===============================
+
+function convertPDFtoJPG() {
+
+const file = document.getElementById("pdfToJpgFile").files[0];
+const result = document.getElementById("pdfToJpgResult");
+
+if (!result) return;
+
+if (!file) {
+    result.style.display = "block";
+    result.innerHTML = "⚠️ Please select a PDF file.";
+    return;
+}
+
+result.style.display = "block";
+result.innerHTML = `
+✅ PDF Selected Successfully.<br><br>
+📄 File: <b>${file.name}</b><br>
+📦 Size: <b>${(file.size / 1024).toFixed(2)} KB</b><br><br>
+🚀 Real PDF to JPG conversion feature will be added in the next update.
+`;
+
+}
+
+// ===============================
+// JPG TO PDF
+// ===============================
+
+function convertJPGtoPDF() {
+
+const file = document.getElementById("jpgToPdfFile").files[0];
+const result = document.getElementById("jpgToPdfResult");
+
+if (!result) return;
+
+if (!file) {
+    result.style.display = "block";
+    result.innerHTML = "⚠️ Please select a JPG image.";
+    return;
+}
+
+result.style.display = "block";
+result.innerHTML = `
+✅ JPG Selected Successfully.<br><br>
+🖼️ File: <b>${file.name}</b><br>
+📦 Size: <b>${(file.size / 1024).toFixed(2)} KB</b><br><br>
+🚀 Real JPG to PDF conversion feature will be added in the next update.
+`;
+
+}
+
+// ===============================
+// PDF COMPRESSOR
+// ===============================
+
+function compressPDF() {
+
+const file = document.getElementById("pdfCompressFile").files[0];
+const result = document.getElementById("pdfCompressResult");
+
+if (!result) return;
+
+if (!file) {
+    result.style.display = "block";
+    result.innerHTML = "⚠️ Please select a PDF file.";
+    return;
+}
+
+const originalKB = (file.size / 1024).toFixed(2);
+const estimatedKB = (file.size * 0.7 / 1024).toFixed(2);
+
+result.style.display = "block";
+result.innerHTML = `
+✅ PDF Selected Successfully.<br><br>
+📄 File: <b>${file.name}</b><br>
+📦 Original Size: <b>${originalKB} KB</b><br>
+🗜️ Estimated Compressed Size: <b>${estimatedKB} KB</b><br><br>
+🚀 Real PDF compression feature will be added in the next update.
+`;
+
+}
+
+// ===============================
+// PDF LOCK
+// ===============================
+
+function lockPDF() {
+
+const file = document.getElementById("pdfLockFile").files[0];
+const password = document.getElementById("pdfPassword").value;
+const result = document.getElementById("pdfLockResult");
+
+if (!result) return;
+
+if (!file) {
+    result.style.display = "block";
+    result.innerHTML = "⚠️ Please select a PDF file.";
+    return;
+}
+
+if (password.trim() === "") {
+    result.style.display = "block";
+    result.innerHTML = "⚠️ Please enter a password.";
+    return;
+}
+
+result.style.display = "block";
+result.innerHTML = `
+✅ PDF Selected Successfully.<br><br>
+📄 File: <b>${file.name}</b><br>
+🔒 Password: <b>${password}</b><br><br>
+🚀 Real PDF Lock feature will be added in the next update.
+`;
+
+}
+
+// ===============================
+// PDF UNLOCK
+// ===============================
+
+function unlockPDF() {
+
+const file = document.getElementById("pdfUnlockFile").files[0];
+const password = document.getElementById("unlockPassword").value;
+const result = document.getElementById("pdfUnlockResult");
+
+if (!result) return;
+
+if (!file) {
+    result.style.display = "block";
+    result.innerHTML = "⚠️ Please select a PDF file.";
+    return;
+}
+
+if (password.trim() === "") {
+    result.style.display = "block";
+    result.innerHTML = "⚠️ Please enter the PDF password.";
+    return;
+}
+
+result.style.display = "block";
+result.innerHTML = `
+✅ PDF Selected Successfully.<br><br>
+📄 File: <b>${file.name}</b><br>
+🔓 Password Entered Successfully<br><br>
+🚀 Real PDF Unlock feature will be added in the next update.
+`;
+
+}

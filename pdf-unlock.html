@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PDF Unlock - ToolNova</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="tool-container">
+
+<h1>🔓 PDF Unlock</h1>
+
+<p>Remove password protection from your PDF.</p>
+
+<input
+type="file"
+id="pdfUnlockFile"
+accept=".pdf">
+
+<input
+type="password"
+id="unlockPassword"
+placeholder="Enter PDF Password">
+
+<button onclick="unlockPDF()">
+Unlock PDF
+</button>
+
+<div id="pdfUnlockResult"></div>
+
+<br>
+
+<a href="../index.html">
+← Back to Home
+</a>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PDF Lock - ToolNova</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="tool-container">
+
+<h1>🔒 PDF Lock</h1>
+
+<p>Add a password to protect your PDF file.</p>
+
+<input
+type="file"
+id="pdfLockFile"
+accept=".pdf">
+
+<input
+type="password"
+id="pdfPassword"
+placeholder="Enter Password">
+
+<button onclick="lockPDF()">
+Lock PDF
+</button>
+
+<div id="pdfLockResult"></div>
+
+<br>
+
+<a href="../index.html">
+← Back to Home
+</a>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

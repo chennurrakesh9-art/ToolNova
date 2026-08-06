@@ -575,3 +575,90 @@ grid-template-columns:1fr;
 #downloadRotate:hover{
     background:#16a34a;
 }
+
+/* ===== PDF TO JPG ===== */
+
+#pdfToJpgResult{
+    margin-top:20px;
+    padding:15px;
+    background:#1e293b;
+    border-radius:12px;
+    color:#fff;
+    text-align:center;
+    font-size:16px;
+    display:none;
+}
+
+/* ===== JPG TO PDF ===== */
+
+#jpgToPdfResult{
+    margin-top:20px;
+    padding:15px;
+    background:#1e293b;
+    border-radius:12px;
+    color:#fff;
+    text-align:center;
+    font-size:16px;
+    display:none;
+}
+
+/* ===== PDF COMPRESSOR ===== */
+
+#pdfCompressResult{
+    margin-top:20px;
+    padding:15px;
+    background:#1e293b;
+    border-radius:12px;
+    color:#fff;
+    text-align:center;
+    font-size:16px;
+    display:none;
+}
+
+/* ===== PDF LOCK ===== */
+
+#pdfPassword{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+    box-sizing:border-box;
+}
+
+#pdfLockResult{
+    margin-top:20px;
+    padding:15px;
+    background:#1e293b;
+    border-radius:12px;
+    color:#fff;
+    text-align:center;
+    font-size:16px;
+    display:none;
+}
+
+/* ===== PDF UNLOCK ===== */
+
+#unlockPassword{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+    box-sizing:border-box;
+}
+
+#pdfUnlockResult{
+    margin-top:20px;
+    padding:15px;
+    background:#1e293b;
+    border-radius:12px;
+    color:#fff;
+    text-align:center;
+    font-size:16px;
+    display:none;
+}
