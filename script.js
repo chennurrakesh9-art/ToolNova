@@ -746,3 +746,390 @@ favoriteBox.innerHTML = favorites.map(tool => `⭐ ${tool}`).join("<br>");
 }
 
 window.addEventListener("load", showFavorites);
+
+// ===============================
+// PASSWORD GENERATOR
+// ===============================
+
+function generatePassword() {
+
+const length = parseInt(document.getElementById("length").value);
+
+const chars =
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
+
+let password = "";
+
+for(let i = 0; i < length; i++){
+
+password += chars.charAt(
+Math.floor(Math.random() * chars.length)
+);
+
+}
+
+document.getElementById("password").value = password;
+
+}
+
+function copyPassword(){
+
+const password = document.getElementById("password");
+
+password.select();
+password.setSelectionRange(0, 99999);
+
+navigator.clipboard.writeText(password.value);
+
+alert("✅ Password Copied!");
+
+}
+
+function calculateAge(){
+   // already unna age calculator code
+}
+
+
+// Password Generator
+function generatePassword() {
+
+const length = parseInt(document.getElementById("length").value);
+
+let chars = "";
+
+if(document.getElementById("uppercase").checked){
+chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+}
+
+if(document.getElementById("lowercase").checked){
+chars += "abcdefghijklmnopqrstuvwxyz";
+}
+
+if(document.getElementById("numbers").checked){
+chars += "0123456789";
+}
+
+if(document.getElementById("symbols").checked){
+chars += "!@#$%^&*()_+-=[]{}|;:,.<>?";
+}
+
+if(chars === ""){
+alert("Please select at least one option.");
+return;
+}
+
+let password = "";
+
+for(let i = 0; i < length; i++){
+password += chars.charAt(Math.floor(Math.random() * chars.length));
+}
+
+document.getElementById("password").value = password;
+
+}
+
+function calculateBMI(){
+
+const weight = parseFloat(document.getElementById("weight").value);
+const height = parseFloat(document.getElementById("height").value);
+
+if(weight === "" || height === ""){
+alert("Please enter weight and height");
+return;
+}
+
+const heightMeter = height / 100;
+
+const bmi = weight / (heightMeter * heightMeter);
+
+let category = "";
+
+if(bmi < 18.5){
+category = "Underweight";
+}
+else if(bmi < 25){
+category = "Normal Weight";
+}
+else if(bmi < 30){
+category = "Overweight";
+}
+else{
+category = "Obese";
+}
+
+document.getElementById("result").innerHTML =
+"BMI: " + bmi.toFixed(2) + "<br>" + category;
+
+}
+
+function checkPDF(){
+
+const file = document.getElementById("pdfFile").files[0];
+const status = document.getElementById("status");
+
+if(!file){
+status.innerHTML = "❌ Please select a PDF file.";
+return;
+}
+
+status.innerHTML =
+"✅ PDF Selected: " + file.name +
+"<br>📄 Size: " + (file.size/1024).toFixed(2) + " KB";
+
+}
+
+async function imageToPDF(){
+
+const file = document.getElementById("imageFile").files[0];
+const status = document.getElementById("status");
+
+if(!file){
+status.innerHTML = "❌ Please select an image.";
+return;
+}
+
+const { jsPDF } = window.jspdf;
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+
+const pdf = new jsPDF();
+
+const img = new Image();
+
+img.onload = function(){
+
+pdf.addImage(img,"JPEG",10,10,190,0);
+
+pdf.save("ToolNova_Image.pdf");
+
+status.innerHTML = "✅ PDF downloaded successfully!";
+
+}
+
+img.src = e.target.result;
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+async function mergePDF(){
+
+const files = document.getElementById("mergeFiles").files;
+
+const status = document.getElementById("status");
+
+if(files.length < 2){
+status.innerHTML = "❌ Please select at least 2 PDF files.";
+return;
+}
+
+const mergedPdf = await PDFLib.PDFDocument.create();
+
+for (const file of files){
+
+const bytes = await file.arrayBuffer();
+
+const pdf = await PDFLib.PDFDocument.load(bytes);
+
+const pages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+
+pages.forEach(page => mergedPdf.addPage(page));
+
+}
+
+const mergedBytes = await mergedPdf.save();
+
+const blob = new Blob([mergedBytes], { type: "application/pdf" });
+
+const url = URL.createObjectURL(blob);
+
+const link = document.createElement("a");
+
+link.href = url;
+link.download = "Merged_ToolNova.pdf";
+link.click();
+
+URL.revokeObjectURL(url);
+
+status.innerHTML = "✅ PDFs merged successfully!";
+
+}
+
+// ===============================
+// PDF TOOLS
+// ===============================
+
+const { jsPDF } = window.jspdf;
+
+async function imageToPDF(){
+
+const file = document.getElementById("imageFile").files[0];
+const status = document.getElementById("status");
+
+if(!file){
+status.innerHTML = "❌ Please select an image.";
+return;
+}
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+
+const img = new Image();
+
+img.onload = function(){
+
+const pdf = new jsPDF();
+
+const pageWidth = pdf.internal.pageSize.getWidth();
+
+const pageHeight = (img.height * pageWidth) / img.width;
+
+pdf.addImage(img,"JPEG",0,0,pageWidth,pageHeight);
+
+pdf.save("ToolNova_Image.pdf");
+
+status.innerHTML = "✅ Image converted to PDF successfully.";
+
+}
+
+img.src = e.target.result;
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+async function mergePDF(){
+
+const files = document.getElementById("mergeFiles").files;
+const status = document.getElementById("status");
+
+if(files.length < 2){
+status.innerHTML = "❌ Please select at least 2 PDF files.";
+return;
+}
+
+const mergedPdf = await PDFLib.PDFDocument.create();
+
+for(const file of files){
+
+const bytes = await file.arrayBuffer();
+
+const pdf = await PDFLib.PDFDocument.load(bytes);
+
+const pages = await mergedPdf.copyPages(pdf,pdf.getPageIndices());
+
+pages.forEach(page=>mergedPdf.addPage(page));
+
+}
+
+const mergedBytes = await mergedPdf.save();
+
+const blob = new Blob([mergedBytes],{type:"application/pdf"});
+
+const url = URL.createObjectURL(blob);
+
+const link = document.createElement("a");
+
+link.href = url;
+link.download = "Merged_ToolNova.pdf";
+link.click();
+
+URL.revokeObjectURL(url);
+
+status.innerHTML = "✅ PDFs merged successfully.";
+
+}
+
+async function splitPDF(){
+
+const file = document.getElementById("splitFile").files[0];
+
+const pageNumber = parseInt(document.getElementById("pageNumber").value);
+
+const status = document.getElementById("status");
+
+if(!file){
+
+status.innerHTML = "❌ Please select a PDF file.";
+
+return;
+
+}
+
+if(!pageNumber || pageNumber < 1){
+
+status.innerHTML = "❌ Enter a valid page number.";
+
+return;
+
+}
+
+const bytes = await file.arrayBuffer();
+
+const pdf = await PDFLib.PDFDocument.load(bytes);
+
+const totalPages = pdf.getPageCount();
+
+if(pageNumber >= totalPages){
+
+status.innerHTML =
+"❌ Page number must be less than total pages (" + totalPages + ").";
+
+return;
+
+}
+
+const firstPDF = await PDFLib.PDFDocument.create();
+
+const secondPDF = await PDFLib.PDFDocument.create();
+
+for(let i = 0; i < pageNumber; i++){
+
+const [page] = await firstPDF.copyPages(pdf,[i]);
+
+firstPDF.addPage(page);
+
+}
+
+for(let i = pageNumber; i < totalPages; i++){
+
+const [page] = await secondPDF.copyPages(pdf,[i]);
+
+secondPDF.addPage(page);
+
+}
+
+const firstBytes = await firstPDF.save();
+
+const secondBytes = await secondPDF.save();
+
+const blob1 = new Blob([firstBytes], { type: "application/pdf" });
+
+const blob2 = new Blob([secondBytes], { type: "application/pdf" });
+
+const link1 = document.createElement("a");
+
+link1.href = URL.createObjectURL(blob1);
+
+link1.download = "Split_Part_1.pdf";
+
+link1.click();
+
+const link2 = document.createElement("a");
+
+link2.href = URL.createObjectURL(blob2);
+
+link2.download = "Split_Part_2.pdf";
+
+link2.click();
+
+status.innerHTML = "✅ PDF split successfully.";
+
+}

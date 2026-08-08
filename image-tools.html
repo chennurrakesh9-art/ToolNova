@@ -99,7 +99,10 @@ font-weight:600;
 
 <div id="preview">
 <img id="previewImage">
+<p id="imageInfo" style="margin-top:15px;font-weight:600;color:#1565c0;"></p>
 </div>
+
+<button onclick="compressImage()">Compress Image</button>
 
 <button onclick="downloadImage()">Download Image</button>
 
@@ -112,6 +115,7 @@ font-weight:600;
 const imageInput=document.getElementById("imageInput");
 const preview=document.getElementById("preview");
 const previewImage=document.getElementById("previewImage");
+const imageInfo=document.getElementById("imageInfo");
 
 imageInput.addEventListener("change",function(){
 
@@ -125,6 +129,15 @@ reader.onload=function(e){
 
 preview.style.display="block";
 previewImage.src=e.target.result;
+
+previewImage.onload=function(){
+
+imageInfo.innerHTML =
+"Width: " + previewImage.naturalWidth +
+" px | Height: " + previewImage.naturalHeight +
+" px";
+
+}
 
 }
 
@@ -147,6 +160,29 @@ const link=document.createElement("a");
 link.href=previewImage.src;
 link.download="ToolNova_Image";
 link.click();
+
+}
+
+function compressImage(){
+
+if(previewImage.src==""){
+
+alert("Please upload an image first.");
+return;
+
+}
+
+const canvas=document.createElement("canvas");
+const ctx=canvas.getContext("2d");
+
+canvas.width=previewImage.naturalWidth;
+canvas.height=previewImage.naturalHeight;
+
+ctx.drawImage(previewImage,0,0);
+
+previewImage.src=canvas.toDataURL("image/jpeg",0.5);
+
+alert("Image compressed successfully!");
 
 }
 
